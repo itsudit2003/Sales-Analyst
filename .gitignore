@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.db
+data/chroma/
+data/docs/
+logs/
+comparison.md
+evaluation_results.*
+test_results.txt

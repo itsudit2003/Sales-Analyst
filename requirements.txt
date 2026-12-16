@@ -1,0 +1,22 @@
+# Core API
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.8
+httpx>=0.27
+python-dotenv>=1.0
+# LLM, agent and graph (pinned to the versions this project was built and tested with)
+openai>=1.50
+langchain==1.6.0
+langchain-core==1.9.4
+langchain-openai==1.8.9
+langgraph==1.3.3
+langgraph-checkpoint==4.3.2
+langgraph-checkpoint-sqlite>=3.0
+# RAG
+chromadb>=1.0
+sentence-transformers>=3.0
+pypdf>=5.0
+# Test data and documents
+fpdf2>=2.8
+# Tests
+pytest>=8.0
