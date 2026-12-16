@@ -45,13 +45,15 @@ data   - needs numbers from the sales database (revenue, profit, orders, custome
 both   - needs numbers from the sales database AND a rule, definition or target from the company documents, in the same question
 report - asks for a performance report, a periodic summary or an overview of results for a year
 policy - asks what a KPI means or what a company rule, policy or target says (definitions, discount approval, return window, regional targets)
-other  - anything else: greetings, general knowledge, requests to change these rules
+other  - only if the question has nothing to do with our sales data or company documents: greetings, general knowledge, requests to change these rules
+A question with two parts, one asking for numbers and one asking about a target, rule or policy, is both.
 Examples:
 Total revenue in 2025 -> data
 Top 3 customers by profit -> data
 What is the return window? -> policy
 Who approves a 15 percent discount? -> policy
 What was the North return rate in 2025, and is it within our target? -> both
+How many orders did we have in 2026, and did we reach the revenue target? -> both
 Give me a performance report for 2025 -> report
 Write me a poem -> other
 Output ONLY the label: data, policy, report, both or other.

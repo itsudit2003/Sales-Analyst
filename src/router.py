@@ -32,11 +32,18 @@ class Answer:
 REPORT_WORDS = re.compile(r"\b(report|reports|summary|summaries|overview)\b", re.IGNORECASE)
 
 
-def guard_report(state: dict) -> str:
-    """A report starts a longer approval flow, so only allow it when the question really asks for one."""
-    if state["label"] == "report" and not REPORT_WORDS.search(state["question"]):
-        return "data"
-    return state["label"]
+DATA_WORDS = re.compile(r"\b(orders?|revenue|profit|sales|customers?|products?)\b", re.IGNORECASE)
+POLICY_WORDS = re.compile(r"\b(targets?|polic(?:y|ies)|rules?|definitions?|allowed|approval|approves?)\b", re.IGNORECASE)
+
+
+def guard_label(state: dict) -> str:
+    """Rules that double-check the model's label (the model suggests, plain code verifies)."""
+    label, question = state["label"], state["question"]
+    if label == "report" and not REPORT_WORDS.search(question):
+        return "data"  # a report starts a longer approval flow, so only allow it when asked for
+    if label == "other" and DATA_WORDS.search(question) and POLICY_WORDS.search(question):
+        return "both"  # numbers AND a target or rule in one question: rescue it from a wrong refusal
+    return label
 
 
 def parse_label(text: str) -> str:
@@ -50,7 +57,7 @@ def build_classifier(llm) -> Runnable:
     label = ROUTER_PROMPT | llm | StrOutputParser() | RunnableLambda(parse_label)
     return (RunnableLambda(lambda q: {"question": q})
             | RunnablePassthrough.assign(label=label)
-            | RunnableLambda(guard_report))
+            | RunnableLambda(guard_label))
 
 
 def build_router_chain(llm, data_handler: Callable[[str], Answer],
